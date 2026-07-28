@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="TimescaleData.Api/TimescaleData.Api.csproj" />
+  <Project Path="TimescaleData.Application/TimescaleData.Application.csproj" />
+  <Project Path="TimescaleData.Domain/TimescaleData.Domain.csproj" />
+  <Project Path="TimescaleData.Infrastructure/TimescaleData.Infrastructure.csproj" />
+  <Project Path="TimescaleData.Tests/TimescaleData.Tests.csproj" />
+</Solution>

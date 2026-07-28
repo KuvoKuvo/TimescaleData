@@ -1,0 +1,6 @@
+@TimescaleData.Api_HostAddress = http://localhost:5175
+
+GET {{TimescaleData.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -6,7 +6,7 @@ namespace TimescaleData.Domain.Repositories
     public interface IFileResultRepository
     {
         // Получает метаданные файла по имениx
-        Task<FileResult> GetByFileNameAsync (string fileName, CancellationToken cancellationToken = default);
+        Task<FileResult?> GetByFileNameAsync (string fileName, CancellationToken cancellationToken = default);
 
         // Удаляет существующий результат и связанные с ним данные по имени файла (для перезаписи)
         Task DeleteByFileNameAsync(string fileName, CancellationToken cancellationToken = default);

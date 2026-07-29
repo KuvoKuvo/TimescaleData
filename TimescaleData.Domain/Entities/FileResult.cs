@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace TimescaleData.Domain.Entities
+﻿namespace TimescaleData.Domain.Entities
 {
     public class FileResult
     {

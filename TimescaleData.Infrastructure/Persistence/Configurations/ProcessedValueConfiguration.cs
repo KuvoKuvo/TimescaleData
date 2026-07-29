@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
 using TimescaleData.Domain.Entities;
 
 namespace TimescaleData.Infrastructure.Persistence.Configurations

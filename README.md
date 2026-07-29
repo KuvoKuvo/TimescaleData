@@ -1,6 +1,6 @@
 # Timescale Data Processing WebAPI (.NET 10)
 
-Высокопроизводительное WebAPI-приложение для загрузки, парсинга, хранения и анализа данных временных рядов (Timescale processing) из CSV-файлов.
+Высокопроизводительное WebAPI-приложение для загрузки, парсинга, хранения и анализа данных временных рядов из CSV-файлов.
 
 ## Особенности и архитектура
 
@@ -12,8 +12,8 @@
 - **`TimescaleData.Api`**: Controllers, `GlobalExceptionHandler` и интерактивный Swagger UI.
 
 ### Оптимизации производительности:
-1. **Zero-Allocation / Stream Parsing**: Чтение CSV производится потоково через `StreamReader` + `ReadOnlySpan<char>` без вызова `string.Split()` и без замусоривания кучи.
-2. **Single-Pass Aggregations**: Статистика (Min, Max, Avg, Delta) вычисляется за 1 проход по массиву $O(N)$.
+1. Чтение CSV производится потоково через `StreamReader` + `ReadOnlySpan<char>` без вызова `string.Split()` и без замусоривания кучи.
+2. Статистика (Min, Max, Avg, Delta) вычисляется за 1 проход по массиву $O(N)$.
 
 ---
 

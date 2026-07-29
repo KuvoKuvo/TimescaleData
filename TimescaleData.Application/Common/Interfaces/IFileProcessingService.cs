@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using TimescaleData.Application.DTOs;
+﻿using TimescaleData.Application.DTOs;
 using TimescaleData.Domain.Models;
 
 namespace TimescaleData.Application.Common.Interfaces

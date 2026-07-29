@@ -1,7 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
-using Npgsql;
-using NpgsqlTypes;
 using TimescaleData.Domain.Entities;
 using TimescaleData.Domain.Repositories;
 using TimescaleData.Infrastructure.Persistence;

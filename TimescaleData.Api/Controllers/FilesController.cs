@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using TimescaleData.Application.Common.Interfaces;
 using TimescaleData.Application.DTOs;
 using TimescaleData.Domain.Models;
-using TimescaleData.Domain.Repositories;
 
 namespace TimescaleData.Api.Controllers
 {

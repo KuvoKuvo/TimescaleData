@@ -1,7 +1,5 @@
-﻿using FluentValidation.Results;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.Globalization;
-using System.Security.Cryptography;
 using TimescaleData.Application.Common.Interfaces;
 using TimescaleData.Application.DTOs;
 using TimescaleData.Application.Validators;

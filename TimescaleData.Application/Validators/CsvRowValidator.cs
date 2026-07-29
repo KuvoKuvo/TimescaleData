@@ -1,8 +1,5 @@
 ﻿using FluentValidation;
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Text;
 using TimescaleData.Application.DTOs;
 
 namespace TimescaleData.Application.Validators

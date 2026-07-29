@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using TimescaleData.Domain.Entities;
+﻿using TimescaleData.Domain.Entities;
 
 namespace TimescaleData.Domain.Repositories
 {

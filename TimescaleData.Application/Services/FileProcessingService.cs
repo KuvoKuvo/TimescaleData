@@ -43,7 +43,6 @@ namespace TimescaleData.Application.Services
                 await _fileResultRepository.AddAsync(fileResult, cancellationToken);
                 await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-                await _processedValueRepository.BulkInsertAsync(fileResult.Values, cancellationToken);
                 await _unitOfWork.CommitAsync(cancellationToken);
             }
             catch

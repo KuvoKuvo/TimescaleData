@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Элементы решения/">
     <File Path="docker-compose.yml" />
+    <File Path="Dockerfile" />
   </Folder>
   <Project Path="TimescaleData.Api/TimescaleData.Api.csproj" />
   <Project Path="TimescaleData.Application/TimescaleData.Application.csproj" />

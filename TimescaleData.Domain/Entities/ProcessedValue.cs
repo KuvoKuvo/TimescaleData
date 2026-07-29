@@ -6,7 +6,7 @@ namespace TimescaleData.Domain.Entities
 {
     public class ProcessedValue
     {
-        public Guid Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         public Guid FileResultId { get; private set; }
 

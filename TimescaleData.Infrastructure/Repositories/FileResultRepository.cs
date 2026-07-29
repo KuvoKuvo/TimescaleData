@@ -24,13 +24,9 @@ namespace TimescaleData.Infrastructure.Repositories
 
         public async Task DeleteByFileNameAsync(string fileName, CancellationToken cancellationToken = default)
         {
-            var existing = await _context.FileResults
-                .FirstOrDefaultAsync(x => x.FileName == fileName, cancellationToken);
-
-            if (existing != null)
-            {
-                _context.FileResults.Remove(existing);
-            }
+            await _context.FileResults
+                .Where(x => x.FileName == fileName)
+                .ExecuteDeleteAsync(cancellationToken);
         }
 
         public async Task AddAsync(FileResult fileResult, CancellationToken cancellationToken = default)

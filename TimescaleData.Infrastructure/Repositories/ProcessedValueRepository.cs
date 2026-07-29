@@ -17,17 +17,27 @@ namespace TimescaleData.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task BulkInsertAsync(IEnumerable<ProcessedValue> values, CancellationToken cancellationToken = default)
+        public async Task AddRangeAsync(IEnumerable<ProcessedValue> values, CancellationToken cancellationToken = default)
         {
             await _context.ProcessedValues.AddRangeAsync(values, cancellationToken);
-            await _context.SaveChangesAsync(cancellationToken);
         }
 
         public async Task<IReadOnlyList<ProcessedValue>> GetLatestByFileNameAsync(string fileName, int count = 10, CancellationToken cancellationToken = default)
         {
+            var fileResultId = await _context.FileResults
+                .AsNoTracking()
+                .Where(f => f.FileName == fileName)
+                .Select(f => (Guid?)f.Id)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (fileResultId == null)
+            {
+                return Array.Empty<ProcessedValue>();
+            }
+
             return await _context.ProcessedValues
                 .AsNoTracking()
-                .Where(v => _context.FileResults.Any(f => f.Id == v.FileResultId && f.FileName == fileName))
+                .Where(v => v.FileResultId == fileResultId.Value)
                 .OrderByDescending(v => v.Date)
                 .Take(count)
                 .ToListAsync(cancellationToken);

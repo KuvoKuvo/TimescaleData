@@ -16,7 +16,8 @@ namespace TimescaleData.Infrastructure.Persistence.Configurations
             builder.Property(x => x.Date)
                 .HasColumnType("timestamp with time zone");
 
-            builder.HasIndex(x => new { x.FileResultId, x.Date });
+            builder.HasIndex(x => new { x.FileResultId, x.Date })
+                .IsDescending(false, true);
         }
     }
 }

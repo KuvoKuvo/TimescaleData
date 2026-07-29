@@ -1,7 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using TimescaleData.Application.Common.Interfaces;
 using TimescaleData.Application.Services;
 

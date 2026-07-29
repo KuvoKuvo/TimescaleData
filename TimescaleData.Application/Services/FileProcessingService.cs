@@ -37,11 +37,13 @@ namespace TimescaleData.Application.Services
 
             try
             {
-                await _fileResultRepository.DeleteByFileNameAsync(fileName, cancellationToken);
-                await _unitOfWork.SaveChangesAsync(cancellationToken);
+                foreach (var val in parsedValues)
+                {
+                    val.SetFileResultId(fileResult.Id);
+                }
 
+                await _fileResultRepository.DeleteByFileNameAsync(fileName, cancellationToken);
                 await _fileResultRepository.AddAsync(fileResult, cancellationToken);
-                await _unitOfWork.SaveChangesAsync(cancellationToken);
 
                 await _unitOfWork.CommitAsync(cancellationToken);
             }

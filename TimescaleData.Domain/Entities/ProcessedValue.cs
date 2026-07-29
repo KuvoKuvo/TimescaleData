@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace TimescaleData.Domain.Entities
+﻿namespace TimescaleData.Domain.Entities
 {
     public class ProcessedValue
     {
-        public Guid Id { get; set; } = Guid.NewGuid();
+        public Guid Id { get; private set; } = Guid.NewGuid();
 
         public Guid FileResultId { get; private set; }
 
@@ -18,14 +14,17 @@ namespace TimescaleData.Domain.Entities
 
         private ProcessedValue() { }
 
-        public ProcessedValue(DateTime date, double executionTime, double value)
+        public ProcessedValue(DateTime date, double executionTime, double value, Guid fileResultId = default)
         {
-            Id = Guid.NewGuid();
-            Date = date.Kind == DateTimeKind.Utc ? date : DateTime.SpecifyKind(date, DateTimeKindUtc);
+            Date = date.Kind == DateTimeKind.Utc ? date : DateTime.SpecifyKind(date, DateTimeKind.Utc);
             ExecutionTime = executionTime;
             Value = value;
+            FileResultId = fileResultId;
         }
 
-        private const DateTimeKind DateTimeKindUtc = DateTimeKind.Utc;
+        public void SetFileResultId(Guid fileResultId)
+        {
+            FileResultId = fileResultId;
+        }
     }
 }

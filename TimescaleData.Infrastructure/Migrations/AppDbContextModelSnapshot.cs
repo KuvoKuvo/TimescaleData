@@ -85,7 +85,8 @@ namespace TimescaleData.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("FileResultId", "Date");
+                    b.HasIndex("FileResultId", "Date")
+                        .IsDescending(false, true);
 
                     b.ToTable("Values", (string)null);
                 });

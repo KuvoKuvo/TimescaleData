@@ -29,42 +29,41 @@ namespace TimescaleData.Application.Services
 
             if (line.StartsWith("Date", StringComparison.OrdinalIgnoreCase))
             {
-                // Это заголовок, ничего не делаем, следующая строка будет 1-й строкой данных
-            }
-            else
-            {
-                stream.Position = 0;
-                reader.DiscardBufferedData();
+                line = await reader.ReadLineAsync(cancellationToken);
             }
 
-            while((line = await reader.ReadLineAsync(cancellationToken)) != null)
+            while (line != null)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                if (string.IsNullOrWhiteSpace(line)) continue;
 
-                rowNumber++;
-
-                if(rowNumber > 10000)
+                if (!string.IsNullOrWhiteSpace(line))
                 {
-                    throw new ValidationException("Количество строк в файле превышает максимально допустимый лимит в 10 000");
+                    rowNumber++;
+
+                    if (rowNumber > 10000)
+                    {
+                        throw new ValidationException("Количество строк в файле превышает максимально допустимый лимит в 10 000");
+                    }
+
+                    var rowDto = ParseLineToDto(line.AsSpan(), rowNumber);
+
+                    var validationResult = _validator.Validate(rowDto);
+
+                    if (!validationResult.IsValid)
+                    {
+                        validationErrors.AddRange(validationResult.Errors.Select(e => e.ErrorMessage));
+                    }
+                    else if (validationErrors.Count == 0)
+                    {
+                        var date = DateTime.Parse(rowDto.DateRaw!, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+                        var execTime = double.Parse(rowDto.ExecutionTimeRaw!, CultureInfo.InvariantCulture);
+                        var val = double.Parse(rowDto.ValueRaw!, CultureInfo.InvariantCulture);
+
+                        parsedValues.Add(new ProcessedValue(date, execTime, val));
+                    }
                 }
 
-                var rowDto = ParseLineToDto(line.AsSpan(), rowNumber);
-
-                var validationsResult = await _validator.ValidateAsync(rowDto, cancellationToken);
-
-                if (!validationsResult.IsValid)
-                {
-                    validationErrors.AddRange(validationsResult.Errors.Select(e => e.ErrorMessage));
-                    continue;
-                }
-
-                // Преобразование в Domain Entity
-                var date = DateTime.Parse(rowDto.DateRaw!, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
-                var execTime = double.Parse(rowDto.ExecutionTimeRaw!, CultureInfo.InvariantCulture);
-                var val = double.Parse(rowDto.ValueRaw!, CultureInfo.InvariantCulture);
-
-                parsedValues.Add(new ProcessedValue(date, execTime, val));
+                line = await reader.ReadLineAsync(cancellationToken);
             }
 
             if (rowNumber < 1)
@@ -72,7 +71,6 @@ namespace TimescaleData.Application.Services
                 throw new ValidationException("Файл должен содержать минимум 1 строку данных");
             }
 
-            // Если были ошибки в строках — выбрасываем единое исключение
             if (validationErrors.Count > 0)
             {
                 throw new ValidationException(string.Join("\n", validationErrors));

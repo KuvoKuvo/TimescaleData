@@ -21,10 +21,15 @@ namespace TimescaleData.Api.Middleware
 
             var (statusCode, title, detail) = exception switch
             {
-                FluentValidation.ValidationException validationEx => (
+                System.ComponentModel.DataAnnotations.ValidationException valEx => (
                     StatusCodes.Status400BadRequest,
                     "Ошибка валидации данных CSV файла",
-                    validationEx.Message
+                    valEx.Message
+                ),
+                FluentValidation.ValidationException fluentEx => (
+                    StatusCodes.Status400BadRequest,
+                    "Ошибка валидации данных CSV файла",
+                    fluentEx.Message
                 ),
                 ArgumentException argEx => (
                     StatusCodes.Status400BadRequest,
